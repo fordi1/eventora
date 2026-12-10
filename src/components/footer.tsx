@@ -1,3 +1,4 @@
+import { CreditCard, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 
 export function Footer() {
@@ -20,6 +21,25 @@ export function Footer() {
           <b className="text-white">درباره</b>
           <Link href="/admin/login" className="hover:text-white">ورود مدیر</Link>
         </div>
+      </div>
+
+      {/* Placeholders only: our own artwork, not the official eNamad seal or a bank logo.
+          Replace them with the real badges once the site is licensed. */}
+      <div className="border-t border-white/10 py-8">
+        <ul className="shell flex flex-wrap items-stretch justify-center gap-4">
+          {[
+            { icon: ShieldCheck, label: "اینماد", color: "text-brand" },
+            { icon: CreditCard, label: "درگاه پرداخت", color: "text-mint" },
+          ].map((badge) => (
+            <li key={badge.label} className="flex w-32 flex-col items-center gap-2 text-center">
+              <span className="grid h-28 w-full place-items-center content-center gap-1 rounded-2xl bg-white px-2 text-ink">
+                <badge.icon size={44} strokeWidth={1.6} className={badge.color} />
+                <b className="font-display text-base">{badge.label}</b>
+              </span>
+              <span className="text-xs font-bold text-accent">آزمایشی</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </footer>
   );
