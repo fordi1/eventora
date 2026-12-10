@@ -4,6 +4,12 @@
 
 A Persian (RTL) event ticket booking website built with Next.js, TypeScript, Tailwind CSS and Supabase.
 
+## سایت آنلاین
+
+**<https://eventora-fordi.vercel.app>**
+
+نسخه‌ی آنلاین به Supabase وصل است: هر کسی می‌تواند ثبت‌نام کند و بلیت (با پرداخت آزمایشی) بخرد، و حساب‌ها و بلیت‌ها در پایگاه داده ذخیره می‌شوند. پنل مدیریت در `/admin/login` است و فقط با حسابی باز می‌شود که نقش آن `admin` باشد. حساب‌های آزمایشیِ پایین روی سایت آنلاین کار **نمی‌کنند**.
+
 ## چطور اجرا کنیم
 
 پیش‌نیاز: [Node.js](https://nodejs.org) نسخه‌ی ۲۰٫۹ یا بالاتر.
@@ -18,6 +24,8 @@ npm run dev
 سپس <http://localhost:3000> را باز کنید. بدون هیچ تنظیمی در **حالت دمو** اجرا می‌شود (داده‌ها در مرورگر ذخیره می‌شوند).
 
 ### حساب‌های آزمایشی
+
+فقط در حالت دمو (اجرای محلی بدون فایل `.env.local`):
 
 | نقش | ایمیل | رمز | صفحه ورود |
 |---|---|---|---|
@@ -101,10 +109,27 @@ update public.profiles set role = 'admin' where email = 'you@example.com';
 
 Never put the `service_role` key in a `NEXT_PUBLIC_` variable.
 
+### Forgotten password
+
+The site has no "forgot password" page yet. The project owner can set a new password in the
+SQL Editor (replace both placeholders):
+
+```sql
+update auth.users
+set encrypted_password = extensions.crypt('NEW_PASSWORD', extensions.gen_salt('bf'))
+where email = 'you@example.com';
+```
+
+### Paused project
+
+Free Supabase projects are paused after about a week without activity. If the site shows no
+events, open the Supabase dashboard and restore the project.
+
 ## Deploy to Vercel
 
 1. Import the repository at <https://vercel.com/new>.
-2. Add the two environment variables (or none, for demo mode) and deploy.
+2. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (or neither, for demo mode) and deploy.
+3. Every push to `main` deploys automatically. After changing environment variables, redeploy.
 
 ## Security
 
