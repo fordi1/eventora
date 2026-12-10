@@ -9,8 +9,8 @@ A Persian (RTL) event ticket booking website built with Next.js, TypeScript, Tai
 پیش‌نیاز: [Node.js](https://nodejs.org) نسخه‌ی ۲۰٫۹ یا بالاتر.
 
 ```bash
-git clone <repository-url>
-cd <repository-folder>
+git clone https://github.com/fordi1/eventora.git
+cd eventora
 npm install
 npm run dev
 ```
