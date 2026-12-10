@@ -1,0 +1,33 @@
+# Dependencies and build output
+node_modules/
+.next/
+out/
+coverage/
+next-env.d.ts
+*.tsbuildinfo
+*.log
+
+# Secrets
+.env
+.env*.local
+
+# AI assistant files and folders
+.claude/
+.cursor/
+.codex/
+.gemini/
+.windsurf/
+.aider*
+.impeccable/
+graft/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.cursorrules
+.github/copilot-instructions.md
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
